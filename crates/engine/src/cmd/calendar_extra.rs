@@ -105,6 +105,9 @@ fn copy(s: &mut Session, v: &Value) -> CmdResult {
         Some(c) => s.mailbox.calendar(c).map(|calendar| calendar.id).ok_or_else(|| failed!("no calendar with id {id}", id = c))?,
         None => source.calendar,
     };
+    // A copy goes into a calendar that may take one: a calendar server's only when the owner has
+    // said changes may go up to it (#209 D6), and otherwise as any read-only calendar is refused.
+    super::calendar::writable_new(s, calendar)?;
     let copy = Event {
         calendar,
         title: source.title.clone(),

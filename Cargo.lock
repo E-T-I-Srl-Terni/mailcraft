@@ -987,6 +987,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "cfb"
+version = "0.7.3"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "d38f2da7a0a2c4ccf0065be06397cc26a81f4e528be095826eee9d4adbb8c60f"
+dependencies = [
+ "byteorder",
+ "fnv",
+ "uuid",
+]
+
+[[package]]
 name = "cfb-mode"
 version = "0.8.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -3556,6 +3567,7 @@ dependencies = [
  "arboard",
  "base64 0.23.1",
  "block2 0.6.2",
+ "clipboard-win",
  "cms",
  "cryptoki",
  "der 0.8.3",
@@ -3572,6 +3584,7 @@ dependencies = [
  "mailcraft-assuan",
  "mailcraft-charset",
  "mailcraft-control-key",
+ "mailcraft-drag-out",
  "mailcraft-engine",
  "mailcraft-ews",
  "mailcraft-host",
@@ -3680,6 +3693,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "mailcraft-drag-out"
+version = "0.18.0"
+dependencies = [
+ "raw-window-handle",
+ "smithay-client-toolkit 0.20.0",
+ "wayland-backend",
+ "x11rb 0.13.2",
+]
+
+[[package]]
 name = "mailcraft-engine"
 version = "0.18.0"
 dependencies = [
@@ -3728,6 +3751,7 @@ dependencies = [
  "mailcraft-oab",
  "mailcraft-smime",
  "mailcraft-time",
+ "mailcraft-vcard",
  "md-5 0.11.0",
  "md4",
  "proptest",
@@ -3740,6 +3764,7 @@ version = "0.18.0"
 dependencies = [
  "log",
  "mailcraft-engine",
+ "mailcraft-ews",
  "mailcraft-i18n",
  "mailcraft-model",
  "mailcraft-net",
@@ -3862,12 +3887,16 @@ dependencies = [
 name = "mailcraft-mime-model"
 version = "0.18.0"
 dependencies = [
+ "cfb",
+ "mailcraft-charset",
  "mailcraft-html",
  "mailcraft-mime",
  "mailcraft-model",
+ "mailcraft-pst",
  "mailcraft-time",
  "proptest",
  "serde_json",
+ "uuid",
 ]
 
 [[package]]
@@ -3877,6 +3906,7 @@ dependencies = [
  "jni",
  "log",
  "mailcraft-charset",
+ "mailcraft-dav",
  "mailcraft-engine",
  "mailcraft-host",
  "mailcraft-html",
@@ -3887,6 +3917,7 @@ dependencies = [
  "mailcraft-names",
  "mailcraft-net",
  "mailcraft-time",
+ "mailcraft-vcard",
  "rustls-platform-verifier",
  "serde",
  "serde_json",
@@ -3932,6 +3963,7 @@ dependencies = [
  "mailcraft-names",
  "mailcraft-proto",
  "mailcraft-time",
+ "mailcraft-vcard",
  "proptest",
  "quick-xml 0.42.0",
  "rcgen",

@@ -43,7 +43,11 @@ struct Line {
 
 impl HttpExchange for Line {
     fn exchange(&self, request: &HttpRequest) -> Result<HttpResponse, TransportError> {
-        if self.left.fetch_update(Ordering::SeqCst, Ordering::SeqCst, |n| n.checked_sub(1)).is_err() {
+        // `fetch_update` is `try_update` from Rust 1.99 on, and this workspace builds from 1.95
+        // (the CI pins 1.98.1), so the old name stays until that floor moves.
+        #[allow(deprecated)]
+        let dead = self.left.fetch_update(Ordering::SeqCst, Ordering::SeqCst, |n| n.checked_sub(1)).is_err();
+        if dead {
             return Err(TransportError::Unreachable);
         }
         self.server.exchange(request)
@@ -87,7 +91,7 @@ fn world_with(calendars: &[&str], books: &[&str], limits: Limits) -> World {
         let download = mailcraft_net::dav::run(&job.ask, &|origin| job.passwords.get(origin).cloned(), &line, NOW, &limits);
         seen.lock().unwrap().push(download.clone());
         let (send, receive) = std::sync::mpsc::channel();
-        send.send(DavDone { download }).unwrap();
+        send.send(DavDone { download, ..Default::default() }).unwrap();
         receive
     }));
     World { app, account, server, left, runs }

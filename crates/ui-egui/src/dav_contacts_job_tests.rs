@@ -60,7 +60,7 @@ fn app(contacts: &str, problem: DavProblem) -> (MailApp, Id, Jobs) {
                 }];
             }
         }
-        send.send(DavDone { download }).unwrap();
+        send.send(DavDone { download, ..Default::default() }).unwrap();
         receive
     }));
     (a, id, jobs)
@@ -169,7 +169,7 @@ fn answering(calendars: &[&str], contacts: &[&str], answers: [(DavProblem, &[&st
             refused,
             ..Default::default()
         };
-        send.send(DavDone { download }).unwrap();
+        send.send(DavDone { download, ..Default::default() }).unwrap();
         receive
     }));
     (a, id, jobs)
@@ -242,7 +242,7 @@ fn every_account_to_pass_over_fits_in_what_the_engine_is_told() {
     }
     let now = crate::now_ms();
     a.dav.contacts.trouble = ids.iter().take(2).map(|id| (*id, (1, now + 60_000.0))).collect();
-    assert!(a.next_dav_ask(&ids, now, true).is_none());
+    assert!(a.next_dav_ask(&ids, now, true, None).is_none());
 }
 
 /// A window nobody touches is woken for the next read, and not for nothing.
@@ -324,7 +324,7 @@ fn a_contacts_job_that_came_to_nothing_is_asked_again_at_once() {
             drop(hold);
         } else {
             a.execute("account.davSet", json!({"id": id, "separatePassword": true})).unwrap();
-            hold.send(DavDone { download: DavDownload { account: id, contacts: true, ..Default::default() } }).unwrap();
+            hold.send(DavDone { download: DavDownload { account: id, contacts: true, ..Default::default() }, ..Default::default() }).unwrap();
         }
         a.dav_tick();
         a.services.dav = answers;
@@ -407,7 +407,7 @@ fn an_address_book_that_still_arrives_hurries_nothing_else_and_starves_nobody() 
             download.problem = DavProblem::Limits;
             download.collections = vec![DavRead { href: book, state: DavReadState::Read, changes: vec![change], ..Default::default() }];
         }
-        send.send(DavDone { download }).unwrap();
+        send.send(DavDone { download, ..Default::default() }).unwrap();
         receive
     }));
     turn(&mut a);

@@ -225,6 +225,11 @@ pub(super) fn request(s: &mut Session, v: &Value) -> CmdResult {
         collections,
         no_room: s.mailbox.contact_folders.iter().filter(|f| f.account == id).count() >= MAX_CONTACT_FOLDERS,
         generation: s.dav_generation.get(&id).copied().unwrap_or(0),
+        // (Contacts never go up as calendar events: the cards' own changes are sent by
+        // `book_contact_upload`, not in a DavAsk.)
+        creates: Vec::new(),
+        deletes: Vec::new(),
+        updates: Vec::new(),
     };
     s.dav_contacts.asked.insert(id, now);
     let place = s.dav_contacts.turns.values().map(|(place, _)| *place).max().unwrap_or(0).saturating_add(1);

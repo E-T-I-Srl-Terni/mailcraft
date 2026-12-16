@@ -11,7 +11,9 @@
 //! origin's to another.
 //!
 //! A preview ([`Session::dav_enabled`]): on in the desktop app unless it is started with
-//! `MAILCRAFT_DAV=0`, off everywhere else. Calendars are only read ([`Session::dav_writes_on`]).
+//! `MAILCRAFT_DAV=0`, and on in the Android app; off everywhere else. What is read is only read;
+//! changes go up only when the desktop app is started with `MAILCRAFT_DAV=1`
+//! ([`Session::dav_writes_on`]).
 
 use mailcraft_model::{Account, DavServer};
 use serde_json::{Value, json};
@@ -34,8 +36,11 @@ pub(super) fn switched_on(s: &Session) -> Option<&'static str> {
     if s.dav_enabled { None } else { Some("isn't switched on yet") }
 }
 
-/// Whether an account may have calendar and contacts servers of its own
-/// ([`Account::may_have_dav`]). The window asks the same before it offers them.
+/// Whether an account of this kind may have calendar and contacts servers of its own: one that
+/// has mail servers or a server of its own (IMAP, JMAP, an Exchange server, a calendar server of
+/// its own), not a Microsoft account (Microsoft Graph keeps its calendars), nor one that only
+/// lives here, nor a shared mailbox (which follows its owner's). The window asks the same before
+/// it offers them.
 pub fn may_have(a: &Account) -> bool {
     a.may_have_dav()
 }
