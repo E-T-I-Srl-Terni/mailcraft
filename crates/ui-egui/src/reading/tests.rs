@@ -917,6 +917,73 @@ fn html_that_shows_nothing_falls_back_to_the_text() {
     assert!(Doc::of(&Message::default()).blocks.is_empty());
 }
 
+/// A plaintext mail's own line breaks are shown: each `\n` inside a paragraph breaks the line, and
+/// a blank line starts the paragraph after. CRLF counts as one break, as a lone CR does.
+#[test]
+fn a_plain_mails_line_breaks_are_shown() {
+    in_frame(false, |ctx| {
+        let m = message(0, ("A", "a@example.org"), "x", None, "First line\nSecond line\n\nNew paragraph".into());
+        let laid = lay_out(ctx, &m, 600.0);
+        // The first paragraph is one text whose galley breaks at its `\n`: two rows, not one.
+        let item = find(&laid, "First line");
+        let ItemKind::Text(text) = &item.kind else { panic!() };
+        let galley = ctx.fonts_mut(|f| f.layout_job((*text.job).clone()));
+        assert_eq!(galley.rows.len(), 2, "the line break inside the paragraph is kept: {:?}", galley.rows.len());
+        assert!(text_of(item).contains("Second line"), "the second line is in the same paragraph");
+        // The blank line started a paragraph of its own, below the first.
+        let para2 = find(&laid, "New paragraph");
+        assert!(para2.rect.min.y > item.rect.max.y, "the blank line separated the paragraphs");
+    });
+    // CRLF and a lone CR are line breaks too, not characters that swallow the next line.
+    for (text, wanted) in [("a\r\nb\r\nc", "a\nb\nc"), ("x\ry\rz", "x\ny\nz")] {
+        let m = message(0, ("A", "a@example.org"), "x", None, text.into());
+        let doc = Doc::of(&m);
+        let one = doc.blocks.first().expect("a paragraph");
+        let joined: String = one.spans.iter().map(|s| s.text.as_str()).collect();
+        assert_eq!(joined, wanted, "{text:?}: every break is one \\n");
+        assert_eq!(doc.blocks.len(), 1, "{text:?}: no paragraph was split");
+    }
+}
+
+/// A plaintext mail longer than one piece keeps every line break: the pieces stack in order and a
+/// break inside a piece breaks its galley, so no two lines ever share a row.
+#[test]
+fn a_long_plain_mail_keeps_its_lines_across_the_cut() {
+    // Lines of one length and no white space of their own, so a cut falls only on a line break.
+    let lines: Vec<String> = (0..120).map(|i| format!("line{i:03}{}", "x".repeat(45))).collect();
+    let body = lines.join("\n");
+    assert!(body.len() > 4_000, "the body is cut into pieces");
+    in_frame(false, |ctx| {
+        let m = message(0, ("A", "a@example.org"), "x", None, body);
+        let laid = lay_out(ctx, &m, 600.0);
+        let items: Vec<&Item> = laid.items.iter().filter(|i| matches!(i.kind, ItemKind::Text(_))).collect();
+        assert!(items.len() > 1, "the long paragraph was cut into pieces: {}", items.len());
+        // The pieces stack, never flow on beside one another.
+        for pair in items.windows(2) {
+            assert!(pair[1].rect.min.y >= pair[0].rect.max.y - 0.5, "a piece starts a line of its own");
+        }
+        let texts: Vec<&str> = items
+            .iter()
+            .map(|i| match &i.kind {
+                ItemKind::Text(t) => t.job.text.as_str(),
+                _ => "",
+            })
+            .collect();
+        // No two neighbouring lines share a row, and every line is shown.
+        for pair in lines.windows(2) {
+            for text in &texts {
+                assert!(
+                    !text.contains(&format!("{} {}", pair[0], pair[1])) && !text.contains(&format!("{}{}", pair[0], pair[1])),
+                    "two lines share a row: {text:?}"
+                );
+            }
+        }
+        for line in &lines {
+            assert!(texts.iter().any(|t| t.contains(line.as_str())), "the line is missing");
+        }
+    });
+}
+
 #[test]
 fn a_body_is_parsed_once_and_again_when_it_changes() {
     in_frame(false, |ctx| {
