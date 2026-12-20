@@ -149,7 +149,7 @@ grep -q 'book_contact_upload' crates/ui-egui/src/dav_job.rs
 grep -q 'internal suspend fun syncAll' apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/MailCraftApplication.kt
 grep -q 'roundFor' apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/ComposeHost.kt
 grep -q 'Calendars and contacts from a server' crates/ui-egui/src/backstage.rs
-grep -q 'AccountKind::Imap | AccountKind::Jmap | AccountKind::Dav' crates/engine/src/cmd/dav_account.rs
+grep -q 'fn may_have_dav' crates/model/src/dav_server.rs
 grep -q 'on_mail_host' crates/net/src/dav_find.rs
 grep -q 'file.print' crates/engine/src/cmd/file.rs
 grep -q 'Item::small("print", "Print"' crates/ui-egui/src/ribbon.rs
