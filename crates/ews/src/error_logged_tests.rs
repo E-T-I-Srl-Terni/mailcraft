@@ -55,7 +55,7 @@ fn every_other_error_is_logged_as_the_owner_reads_it() {
         Error::Busy { back_off_ms: 2_500 },
         Error::Malformed,
         Error::Unexpected,
-        Error::Unreadable,
+        Error::Unreadable(Default::default()),
         Error::TooLarge,
         Error::Status(502),
     ];

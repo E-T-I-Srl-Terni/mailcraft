@@ -21,6 +21,7 @@ mod key_tests;
 mod lines;
 #[cfg(test)]
 mod mend_guard_tests;
+pub mod patch;
 mod read;
 #[cfg(test)]
 mod tests;

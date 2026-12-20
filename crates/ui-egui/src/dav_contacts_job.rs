@@ -49,8 +49,9 @@ impl MailApp {
 
     /// What the next job asks: the calendars and the contacts by turns, each while something of
     /// its is due. `skip` are the accounts whose calendars are passed over for now; `between` the
-    /// turns, only what has more to come is asked, and what was changed here is sent.
-    pub(crate) fn next_dav_ask(&mut self, skip: &[Id], now: f64, between: bool) -> Option<DavAsk> {
+    /// turns, only what has more to come is asked, and what was changed here is sent; `wanted`
+    /// the account an ask for a meeting in the mail named, asked for first.
+    pub(crate) fn next_dav_ask(&mut self, skip: &[Id], now: f64, between: bool, wanted: Option<Id>) -> Option<DavAsk> {
         // (Each once: the engine takes so many at most.)
         let mut held: HashSet<Id> = self.dav.contacts.trouble.keys().copied().filter(|id| self.dav_waits(*id, true, now)).collect();
         for id in self.dav.contacts.refused.keys().copied().collect::<Vec<Id>>() {
@@ -72,7 +73,11 @@ impl MailApp {
         let first = !last || self.dav_contacts_due(&held);
         for contacts in [first, !first] {
             let skip = if contacts { held.as_slice() } else { skip };
-            let Ok(asked) = self.session.run("sync.davRequest", &json!({"skip": skip, "contacts": contacts})) else { continue };
+            let asking = match wanted {
+                Some(id) => json!({"account": id, "skip": skip, "contacts": contacts}),
+                None => json!({"skip": skip, "contacts": contacts}),
+            };
+            let Ok(asked) = self.session.run("sync.davRequest", &asking) else { continue };
             self.say_dav_messages(&asked);
             if let Some(ask) = asked.get("ask").and_then(|ask| serde_json::from_value::<DavAsk>(ask.clone()).ok()) {
                 self.dav.contacts.last = contacts;

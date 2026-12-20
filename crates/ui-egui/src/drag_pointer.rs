@@ -59,6 +59,7 @@ pub(crate) fn apply(ctx: &egui::Context) {
     let over = ctx.data_mut(|d| d.remove_temp::<OverFolder>(EguiId::NULL).and_then(|o| o.0));
     let messages = egui::DragAndDrop::has_payload_of_type::<crate::mail_view::MessageDrag>(ctx);
     if messages
+        || egui::DragAndDrop::has_payload_of_type::<crate::mail_view::AttachmentDrag>(ctx)
         || egui::DragAndDrop::has_payload_of_type::<crate::nav::AccountDrag>(ctx)
         || egui::DragAndDrop::has_payload_of_type::<crate::nav::FolderDrag>(ctx)
     {

@@ -25,11 +25,13 @@ fn words(shown: &str, url: &str) -> RichText {
 fn cell(shown: &str, url: &str) -> PastedTable {
     let cell = TableCell {
         lines: vec![vec![CellText { text: shown.into(), style: linked(url) }]],
+        image: None,
         header: false,
         colspan: 1,
         rowspan: 1,
         background: None,
         alignment: CellAlignment::Left,
+        borders: CellBorders::ALL,
     };
     PastedTable { columns: 1, rows: vec![vec![cell]], size: 0 }
 }

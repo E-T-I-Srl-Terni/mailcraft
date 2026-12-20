@@ -45,12 +45,15 @@ import androidx.lifecycle.ViewModelProvider
 import java.time.ZoneId
 import java.util.Locale
 import java.util.TimeZone
+import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import uniffi.mailcraft_mobile.Core
 
 /**
@@ -234,6 +237,15 @@ private class Outlined(val outline: MailboxOutline?)
 /** How often the clock and the network are looked at again: the "Updated N min ago" line follows it. */
 private const val TICK_MILLIS = 30_000L
 
+/**
+ * Writes the calendars and contacts into the phone's own apps, off the main thread, then asks the
+ * system to sync the account MailCraft keeps for them.
+ */
+private suspend fun writeSystemSync(context: Context, core: Core, io: CoroutineDispatcher = Dispatchers.IO) {
+    withContext(io) { SystemSync.reconcile(context, core) }
+    PhoneAccounts.requestSync(context)
+}
+
 @Suppress("LongMethod")
 @Composable
 private fun CoreShell(
@@ -262,6 +274,8 @@ private fun CoreShell(
     var swipe by remember { mutableStateOf(prefs.load()) }
     val noticeStore = remember { DeviceNoticeButtons(appContext) }
     var noticeButtons by remember { mutableStateOf(noticeStore.load()) }
+    val folderPrefs = remember { DeviceFolderPrefs(appContext) }
+    var collapsedAccounts by remember { mutableStateOf(folderPrefs.load()) }
     // A fresh start resolves to All Inboxes when there are multiple accounts.
     var query by rememberSaveable(stateSaver = MailQuery.Saver) { mutableStateOf(MailQuery(0uL)) }
     val ui by list.ui.collectAsState()
@@ -287,9 +301,19 @@ private fun CoreShell(
         (appContext as? MailCraftApplication)?.followNotificationSwitch()
     }
     val scope = rememberCoroutineScope()
+    // A CalDAV and CardDAV account is shown in the phone's own Calendar and Contacts apps: the
+    // owner is asked for those rights once such an account exists, and what MailCraft keeps is
+    // written there when they are given.
+    AskForSystemSyncOnce(hasDavAccount = accounts.any { it.calendars }) {
+        scope.launch { writeSystemSync(appContext, core) }
+    }
+    LaunchedEffect(accounts) {
+        if (accounts.none { it.calendars }) return@LaunchedEffect
+        writeSystemSync(appContext, core)
+    }
     val pictured = rememberPictures(core, list, scope, appContext)
     val pictures = pictured.stack
-    val writing = rememberComposeHost(core, texts, scope)
+    val writing = rememberComposeHost(core, texts, scope, hub)
     TakeIncoming(texts, asked, writing, appContext)
     val pullFor by rememberUpdatedState(pullAccount(accounts, folder?.id, current ?: query))
     val mailActions = remember(list, scope, hub) {
@@ -315,6 +339,7 @@ private fun CoreShell(
             nowMillis = now,
             swipe = swipe,
             noticeButtons = noticeButtons,
+            collapsedAccounts = collapsedAccounts,
             readingPrefs = readingChoice.prefs,
             reading = pictured.reading,
             pictures = pictured.settings,
@@ -340,6 +365,10 @@ private fun CoreShell(
             onNoticeButtons = {
                 noticeButtons = it
                 noticeStore.save(it)
+            },
+            onCollapseAccount = { account, collapsed ->
+                collapsedAccounts = if (collapsed) collapsedAccounts + account.id else collapsedAccounts - account.id
+                folderPrefs.save(collapsedAccounts)
             },
             onReadingPrefs = readingChoice.onChange,
             reading = pictured.reader.actions(writing::begin),

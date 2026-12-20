@@ -205,12 +205,18 @@ fn an_event_refused_with_words_for_a_code_names_none_of_them() {
     assert_warned(UNLOGGED_CODE, "Create");
 }
 
-/// A code that has words here still has them, and nothing of it is logged.
+/// A code that has words here still has them, and nothing of it is logged. (A conflict is the
+/// fork's own arm: Failed and 412 on the wire, so the engine holds it and asks the owner which
+/// copy to keep (`sync.davConflicts`), never putting it over the server's.)
 #[test]
 fn an_event_refused_with_a_code_that_has_words_here_says_them() {
     keep_log();
     let outcome = events_refused(EventChangeKind::Update, "UpdateItem", "ErrorIrresolvableConflict");
-    assert_eq!((outcome.result, outcome.error.as_str()), (EventResult::Refused, "it was changed on the server meanwhile"), "{outcome:?}");
+    assert_eq!(
+        (outcome.result, outcome.status, outcome.error.as_str()),
+        (EventResult::Failed, 412, "it was changed on the server meanwhile"),
+        "{outcome:?}"
+    );
     assert_not_logged("ErrorIrresolvableConflict");
 }
 
