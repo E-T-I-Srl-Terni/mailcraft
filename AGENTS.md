@@ -80,6 +80,7 @@ Before every commit: `cargo xtask ci` (fmt, clippy -D warnings, tests, assets, s
 - CLI: `mailcraft-cli run --sample --cmd mail.markAllRead --save out.mailcraft`, `mailcraft-cli list out.mailcraft --query "is:flagged"`, `mailcraft-cli commands`, `mailcraft-cli parity`.
 - MCP: `mailcraft-cli mcp` (headless) or `mailcraft-cli mcp --connect 127.0.0.1:7991` (drives the running app). See `docs/mcp.md`.
 - Web: `cd apps/mailcraft-web && trunk serve`, then http://127.0.0.1:8772/?sample.
+- **Phone builds and their signing:** the APK to install on a test device is the debug build — `cargo xtask mobile` (or `./gradlew :app:assembleDebug` in `apps/mailcraft-android`); Gradle signs it with the standard debug keystore (`~/.android/debug.keystore`, alias `androiddebugkey`, the well-known public password), the certificate every local APK here has carried. `assembleRelease` comes out unsigned: release signing is the workflow's, with secrets this machine has not (`docs/releasing.md` › The Android release) — never sign a local APK with another keystore in the owner's home unless the owner names it. Its applicationId is the machine's own (`mailcraft.applicationId` in `~/.gradle/gradle.properties` — `tizbac.mailcraft.android` here, so the build installs beside the Play Store copy: `docs/android.md` › Building beside the store's copy).
 - Parallel agents: separate `CARGO_TARGET_DIR` per agent; edit only the crates (or files) you own; format only your own files; delete your target dir when done (see [Disk](#disk)).
 
 ## Disk
