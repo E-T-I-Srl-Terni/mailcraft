@@ -1103,7 +1103,8 @@ impl AccountSetup {
         }
         if !incoming.host.trim().is_empty() && mailcraft_model::pop::looks_like_pop(&incoming.host, incoming.port().unwrap_or(0)) {
             return Some(
-                tl!("MailCraft doesn't support POP yet. Use your provider's IMAP server instead (usually imap.<your domain>, port 993).").to_string(),
+                tl!("UltraGPWare doesn't support POP yet. Use your provider's IMAP server instead (usually imap.<your domain>, port 993).")
+                    .to_string(),
             );
         }
         if self.edit.is_some() {
@@ -2391,7 +2392,7 @@ impl AccountSetup {
             return;
         }
         let server = format!("https://{host}");
-        let description = fmt(tl!("MailCraft on {computer}"), &[("computer", &this_computer())]);
+        let description = fmt(tl!("UltraGPWare on {computer}"), &[("computer", &this_computer())]);
         let started = app.begin_linchange_sign_in(server, self.email.trim().to_string(), description);
         self.go(Page::AppPassword);
         match started {
@@ -2438,7 +2439,7 @@ impl AccountSetup {
         let email = shown(self.email.trim(), 120);
         let computer = this_computer();
         page(ui, &t, |ui| {
-            heading(ui, tl!("Allow MailCraft on your Linchange account"), &t);
+            heading(ui, tl!("Allow UltraGPWare on your Linchange account"), &t);
             note(ui, &email, t.text_dim);
             ui.add_space(8.0);
             ui.vertical_centered(|ui| {
@@ -2447,11 +2448,11 @@ impl AccountSetup {
                     ui.add_space(8.0);
                     ui.label(RichText::new(tl!("Linchange's sign-in page is open in your browser")).font(medium(13.5)).color(t.text));
                     let then = fmt(
-                        tl!("Sign in there and allow MailCraft on {computer}. This window carries on by itself once you have."),
+                        tl!("Sign in there and allow UltraGPWare on {computer}. This window carries on by itself once you have."),
                         &[("computer", &computer)],
                     );
                     ui.label(RichText::new(then).color(t.text_dim));
-                    ui.label(RichText::new(tl!("The password you type there is never given to MailCraft; the page creates a separate application password for this computer.")).color(t.text_dim));
+                    ui.label(RichText::new(tl!("The password you type there is never given to UltraGPWare; the page creates a separate application password for this computer.")).color(t.text_dim));
                 } else {
                     ui.label(RichText::new(tl!("The Linchange approval didn't finish")).font(medium(13.5)).color(t.text));
                     ui.label(RichText::new(tl!("Try again to open the page, or cancel and check the server's address.")).color(t.text_dim));
@@ -2477,7 +2478,7 @@ impl AccountSetup {
         let t = pass.t;
         page(ui, &t, |ui| {
             heading(ui, tl!("Add an account"), &t);
-            note(ui, tl!("Type your address. MailCraft finds your mail servers and how you sign in."), t.text_dim);
+            note(ui, tl!("Type your address. UltraGPWare finds your mail servers and how you sign in."), t.text_dim);
             if field(ui, pass, "email", tl!("Email address"), &mut self.email, tl!("you@example.org"), LINE).changed() {
                 self.error.clear();
             }
@@ -2536,7 +2537,7 @@ impl AccountSetup {
             note(
                 ui,
                 tl!(
-                    "Microsoft only lets a registered application show its sign-in page, and this build of MailCraft has no registration of its own yet."
+                    "Microsoft only lets a registered application show its sign-in page, and this build of UltraGPWare has no registration of its own yet."
                 ),
                 t.text,
             );
@@ -2551,7 +2552,7 @@ impl AccountSetup {
             {
                 self.error.clear();
             }
-            note(ui, tl!("It is an identifier, not a secret. MailCraft keeps it in its settings (File › Options)."), t.text_dim);
+            note(ui, tl!("It is an identifier, not a secret. UltraGPWare keeps it in its settings (File › Options)."), t.text_dim);
             error(ui, &self.error);
         });
         let ready = !self.client_id.trim().is_empty();
@@ -2637,7 +2638,7 @@ impl AccountSetup {
                 note(
                     ui,
                     tl!(
-                        "MailCraft doesn't know the settings for this address. The servers below are only a guess made from its domain: check them with your provider or administrator before you connect."
+                        "UltraGPWare doesn't know the settings for this address. The servers below are only a guess made from its domain: check them with your provider or administrator before you connect."
                     ),
                     t.orange,
                 );
@@ -2657,7 +2658,7 @@ impl AccountSetup {
                 note(ui, tl!(&self.note), t.text);
             }
             if oauth_first {
-                note(ui, tl!("Sign in securely with Google in your browser. Your Google password is never entered in MailCraft."), t.text);
+                note(ui, tl!("Sign in securely with Google in your browser. Your Google password is never entered in UltraGPWare."), t.text);
                 note(ui, tl!("Recommended"), t.accent);
                 ui.add_space(4.0);
                 if button(ui, tl!("Use an app password instead"), false, true).clicked() {
@@ -2877,7 +2878,7 @@ impl AccountSetup {
         let unchanged = self.unchanged();
         let configured = app.google_registration_ready();
         let how = match &self.oauth {
-            _ if managed => tl!("This account is managed by GNOME Online Accounts. Change its connection or repair its sign-in there. Removing it from MailCraft leaves it in GNOME.").to_string(),
+            _ if managed => tl!("This account is managed by GNOME Online Accounts. Change its connection or repair its sign-in there. Removing it from UltraGPWare leaves it in GNOME.").to_string(),
             None if exchange => tl!("Signs in to an Exchange server with a user name and password").to_string(),
             // (An own identity provider has no name to put in a sentence made for one, #1844 review.)
             Some(oauth) if oauth.provider == OAuthProvider::Custom => tl!("Signs in on your identity provider's page in your browser").to_string(),
@@ -2939,7 +2940,7 @@ impl AccountSetup {
                 } else if !unchanged {
                     note(ui, tl!("Save or discard changes here before switching sign-in methods."), t.orange);
                 } else if !configured {
-                    note(ui, tl!("MailCraft's Google Desktop registration is not yet configured for this build."), t.orange);
+                    note(ui, tl!("UltraGPWare's Google Desktop registration is not yet configured for this build."), t.orange);
                 }
             }
             let address = shown(self.email.trim(), 120);
@@ -3006,7 +3007,7 @@ impl AccountSetup {
             if let Some((_, ask)) = self.ask_sync.as_mut() {
                 caption(ui, tl!("Keeping in step"), &t);
                 ui.checkbox(ask, tl!("Ask to keep tasks, rules and settings in step with Outlook"))
-                    .on_hover_text(tl!("When this account's sign-in lacks the permission, MailCraft asks for it. Turn off to stop being asked; File › Info › Ask again still asks."));
+                    .on_hover_text(tl!("When this account's sign-in lacks the permission, UltraGPWare asks for it. Turn off to stop being asked; File › Info › Ask again still asks."));
             }
             if let Some(senders) = self.senders.as_mut() {
                 senders.show(ui, &t, &signatures);
@@ -3112,7 +3113,7 @@ impl AccountSetup {
             note(
                 ui,
                 tl!(
-                    "This account was added by a newer version of MailCraft. This version keeps it as it is and doesn't send or receive with it: use the newer version for that, and to change its settings."
+                    "This account was added by a newer version of UltraGPWare. This version keeps it as it is and doesn't send or receive with it: use the newer version for that, and to change its settings."
                 ),
                 t.text_dim,
             );
@@ -3190,7 +3191,7 @@ impl AccountSetup {
                 note(
                     ui,
                     tl!(
-                        "The system's credential store keeps it for next time when you let MailCraft remember sign-ins. It is never written to the mailbox."
+                        "The system's credential store keeps it for next time when you let UltraGPWare remember sign-ins. It is never written to the mailbox."
                     ),
                     pass.t.text_dim,
                 );
@@ -3204,7 +3205,7 @@ fn kept_where(app: &MailApp) -> &'static str {
     if app.ui.remember_sign_in && app.services.secrets.is_some() && app.secrets_trouble.is_none() {
         tl!("Once it has worked, your system's credential store keeps it for next time. It is never written to the mailbox.")
     } else {
-        tl!("MailCraft keeps it in memory until you close the app. It is never written to disk.")
+        tl!("UltraGPWare keeps it in memory until you close the app. It is never written to disk.")
     }
 }
 
@@ -3238,7 +3239,7 @@ fn page(ui: &mut Ui, t: &Tokens, add: impl FnOnce(&mut Ui)) {
             let center = pos2(r.min.x + 18.0, r.center().y);
             ui.painter().circle_filled(center, 18.0, t.accent);
             icons::paint(ui.painter(), Rect::from_center_size(center, vec2(20.0, 20.0)), "mail", t.on_accent, t.on_accent);
-            ui.painter().text(pos2(r.min.x + 46.0, r.center().y), Align2::LEFT_CENTER, "MailCraft", semibold(17.0), t.text);
+            ui.painter().text(pos2(r.min.x + 46.0, r.center().y), Align2::LEFT_CENTER, "UltraGPWare", semibold(17.0), t.text);
             ui.add_space(10.0);
             add(ui);
         });
@@ -3355,7 +3356,7 @@ fn google_app_password_steps(ui: &mut Ui, t: &Tokens) {
     note(ui, tl!("1. Turn on 2-Step Verification for your Google account, if it isn't on yet: Google offers app passwords only then."), t.text_dim);
     note(
         ui,
-        tl!("2. Open Google's App passwords page, sign in to the account you are adding, type a name such as MailCraft and press Create."),
+        tl!("2. Open Google's App passwords page, sign in to the account you are adding, type a name such as UltraGPWare and press Create."),
         t.text_dim,
     );
     ui.hyperlink_to(tl!("Open Google's App passwords page"), GOOGLE_APP_PASSWORDS);
@@ -3383,7 +3384,7 @@ pub(crate) struct AppPasswordPage {
 /// Yahoo's and AOL's account pages are one platform's, so they share their steps.
 const YAHOO_STEPS: &[&str] = &[
     tl_later!("1. Open {service}'s account security page and sign in to the account you are adding."),
-    tl_later!("2. Under External connections, choose Create app password (or Generate app password), type a name such as MailCraft and create it."),
+    tl_later!("2. Under External connections, choose Create app password (or Generate app password), type a name such as UltraGPWare and create it."),
     tl_later!("3. Copy the password {service} shows, which it shows only once, and paste it here."),
     tl_later!("If the option isn't there, {service} doesn't offer app passwords for that account."),
 ];
@@ -3409,7 +3410,7 @@ pub(crate) const APP_PASSWORD_PAGES: &[AppPasswordPage] = &[
         steps: &[
             tl_later!("1. Turn on two-factor authentication for your Apple Account, if it isn't on yet: app-specific passwords need it."),
             tl_later!("2. Open the Apple Account page, sign in, choose Sign-In and Security, then App-Specific Passwords."),
-            tl_later!("3. Choose Generate an app-specific password, type a name such as MailCraft, then copy the password and paste it here."),
+            tl_later!("3. Choose Generate an app-specific password, type a name such as UltraGPWare, then copy the password and paste it here."),
         ],
     },
     AppPasswordPage {
@@ -3421,7 +3422,7 @@ pub(crate) const APP_PASSWORD_PAGES: &[AppPasswordPage] = &[
             tl_later!("1. Open Fastmail's Privacy & Security settings and sign in."),
             tl_later!("2. Under Connected apps & API tokens, choose Manage app passwords and access, then New app password."),
             tl_later!(
-                "3. Pick a name such as MailCraft, keep access to Mail, Contacts & Calendars, press Generate password, then copy it and paste it here."
+                "3. Pick a name such as UltraGPWare, keep access to Mail, Contacts & Calendars, press Generate password, then copy it and paste it here."
             ),
             tl_later!("Fastmail's Basic plan has no app passwords."),
         ],
@@ -3679,7 +3680,7 @@ mod tests {
         {
             let asked = sign_ins.lock().unwrap();
             assert_eq!(asked.len(), 1);
-            assert_eq!((asked[0].0.as_str(), asked[0].1.starts_with("MailCraft on ")), ("https://mail.example.org", true));
+            assert_eq!((asked[0].0.as_str(), asked[0].1.starts_with("UltraGPWare on ")), ("https://mail.example.org", true));
             // The page allows it: the application password is the account's own, and the
             // account is tried with it and added.
             asked[0]
@@ -4950,7 +4951,7 @@ mod tests {
         let before = a.session.mailbox.accounts.clone();
         let mut h = open(a, json!({"id": id}));
         assert_eq!((page(&h), wizard(&h).map(|w| w.title())), (Some(Page::Settings), Some("Account Settings".to_string())));
-        assert!(says(&h, "This account was added by a newer version of MailCraft") && says(&h, "this version tells no mail server"));
+        assert!(says(&h, "This account was added by a newer version of UltraGPWare") && says(&h, "this version tells no mail server"));
         assert!(!says(&h, "User name") && !says(&h, "Incoming mail (IMAP)") && h.query_by_role(Role::PasswordInput).is_none());
         assert!(wizard(&h).and_then(AccountSetup::edit_command).is_none());
         click(&mut h, "Close");

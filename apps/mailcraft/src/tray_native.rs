@@ -34,7 +34,7 @@ impl Backend {
             #[cfg(target_os = "macos")]
             let [plain, badged] = super::template_icons();
             #[cfg(not(target_os = "macos"))]
-            let [plain, badged] = super::icons().ok_or("MailCraft icon couldn't be read")?;
+            let [plain, badged] = super::icons().ok_or("UltraGPWare icon couldn't be read")?;
             let plain = to_icon(plain)?;
             let badged = to_icon(badged)?;
             let menu = Menu::new();
@@ -44,13 +44,13 @@ impl Backend {
             let builder = builder.with_icon_templated(plain.clone());
             #[cfg(not(target_os = "macos"))]
             let builder = builder.with_icon(plain.clone());
-            let icon = builder.with_tooltip("MailCraft").with_menu(Box::new(menu)).with_menu_on_left_click(cfg!(target_os = "macos")).build()?;
+            let icon = builder.with_tooltip("UltraGPWare").with_menu(Box::new(menu)).with_menu_on_left_click(cfg!(target_os = "macos")).build()?;
             Ok((icon, [plain, badged]))
         };
         let (icon, icons) = match build() {
             Ok((icon, icons)) => (Some(icon), Some(icons)),
             Err(e) => {
-                log::warn!("system tray unavailable; closing will exit MailCraft: {e}");
+                log::warn!("system tray unavailable; closing will exit UltraGPWare: {e}");
                 (None, None)
             }
         };

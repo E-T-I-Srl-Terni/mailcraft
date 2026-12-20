@@ -1103,7 +1103,7 @@ fn the_window_says_before_save_that_it_cannot_be_undone() {
             let _ = crate::dav_settings::show(ui.ctx(), &mut d, &mut a, &t, false);
         });
         assert!(texts.iter().any(|t| t.ends_with("can't be undone, and nor can anything done before it.")), "{kind:?}: {texts:?}");
-        let reads = texts.iter().any(|t| t.contains("MailCraft then reads the servers"));
+        let reads = texts.iter().any(|t| t.contains("UltraGPWare then reads the servers"));
         assert_eq!(reads, kind == mailcraft_model::AccountKind::Imap, "{kind:?}");
     }
 }
