@@ -196,5 +196,6 @@ screen changed), and a signed APK into `dist/release/` as [android.md](android.m
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-12-21 | minor | Reconciled onto upstream's 2026-12-21 main: every line below still finds its place; upstream's #3036 and #3037 address keys, #3077, #2735, #3107, #3020 and #2992 take over where they overlap |
 | 2026-12-08 | minor | Reconciled onto upstream's 2026-12-08 main: every line below still finds its place; upstream's #2298, #2024, #2199, #2244, #964/#1783, #2418 and #2425 take over where they overlap |
 | 2026-11-27 | minor | First written: what this fork carries on top of upstream, and how a rebase keeps it |
