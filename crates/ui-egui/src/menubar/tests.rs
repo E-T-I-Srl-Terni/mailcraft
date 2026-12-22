@@ -305,7 +305,11 @@ fn selection_commands_are_greyed_in_every_window_of_its_own() {
             assert!(chosen(&mut app, id, Some(focus), &pops).is_some(), "{id} in the {name} window");
         }
     }
-    for id in selection.into_iter().chain(folder).filter(|id| !["mail.delete", "mail.reply", "mail.archive", "mail.toggleFlag"].contains(id)) {
+    // (`file.print` is the fork's Print in the message row: it prints the window's own message,
+    // as Reply and Delete act on it, not the main window's selection.)
+    for id in
+        selection.into_iter().chain(folder).filter(|id| !["mail.delete", "mail.reply", "mail.archive", "mail.toggleFlag", "file.print"].contains(id))
+    {
         assert!(chosen(&mut app, id, Some(pops.message), &pops).is_none(), "{id} in the message window");
     }
     for id in app_wide {

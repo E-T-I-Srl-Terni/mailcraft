@@ -1,0 +1,1 @@
+| 2026-12-22 | patch | The message row's Print prints the message window's own message, not the main window's selection, so the Menu bar row no longer lists Print among the commands greyed in a message window |
