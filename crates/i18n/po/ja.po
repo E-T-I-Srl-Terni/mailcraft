@@ -6448,6 +6448,11 @@ msgstr "下書き"
 msgid "Drafts you haven't sent go to your Drafts on the server. Folders and messages that are only on this computer stay on this computer, in a folder called \"Kept from {account}\". Your folders in Favorites stay there."
 msgstr "送信していない下書きは、サーバー上の下書きに移されます。このコンピューターにだけあるフォルダーとメッセージは、「{account}から保持」というフォルダーに入れてこのコンピューターに残ります。お気に入りのフォルダーはそのまま残ります。"
 
+#. interface
+#: crates/ui-egui/src/backstage.rs
+msgid "Dragging messages out"
+msgstr ""
+
 #. ribbon
 #: crates/ui-egui/src/ribbon.rs
 #, fuzzy
@@ -11770,6 +11775,11 @@ msgstr "サーバー上のその他の結果は、現在要求できません"
 #, fuzzy
 msgid "More than one person matches \"{name}\". Choose one:"
 msgstr "「{name}」に一致する人が複数います。1 人を選択してください:"
+
+#. interface
+#: crates/ui-egui/src/backstage.rs
+msgid "Most messages dragged out at once"
+msgstr ""
 
 #. interface
 #: crates/ui-egui/src/backstage.rs
@@ -19473,9 +19483,8 @@ msgstr ""
 
 #. interface
 #: crates/ui-egui/src/drag_out.rs
-#, fuzzy
-msgid "Some messages couldn't be dragged out: any beyond the first 20, and those that couldn't be written."
-msgstr "一部のメッセージをドラッグで書き出せませんでした: 最初の 20 件を超えるものと、書き込めなかったものです。"
+msgid "Some messages couldn't be dragged out: any beyond the first {most}, and those that couldn't be written."
+msgstr ""
 
 #. interface
 #: crates/ui-egui/src/data_removal.rs
@@ -33920,6 +33929,10 @@ msgstr "−バイナリ"
 #, fuzzy
 msgid "−Lines"
 msgstr "−行"
+
+#, fuzzy
+#~ msgid "Some messages couldn't be dragged out: any beyond the first 20, and those that couldn't be written."
+#~ msgstr "一部のメッセージをドラッグで書き出せませんでした: 最初の 20 件を超えるものと、書き込めなかったものです。"
 
 #, fuzzy
 #~ msgid "Made by UCS Labs"

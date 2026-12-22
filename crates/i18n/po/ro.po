@@ -6464,6 +6464,11 @@ msgstr "Ciorne"
 msgid "Drafts you haven't sent go to your Drafts on the server. Folders and messages that are only on this computer stay on this computer, in a folder called \"Kept from {account}\". Your folders in Favorites stay there."
 msgstr "Ciornele netrimise ajung în Ciorne pe server. Dosarele și mesajele care sunt doar pe acest computer rămân aici, într-un dosar numit „Păstrate din {account}”. Dosarele din Favorite rămân acolo."
 
+#. interface
+#: crates/ui-egui/src/backstage.rs
+msgid "Dragging messages out"
+msgstr ""
+
 #. ribbon
 #: crates/ui-egui/src/ribbon.rs
 #, fuzzy
@@ -11814,6 +11819,11 @@ msgstr "Momentan nu se pot cere mai multe rezultate de pe server"
 #, fuzzy
 msgid "More than one person matches \"{name}\". Choose one:"
 msgstr "Mai multe persoane corespund cu „{name}”. Alegeți una:"
+
+#. interface
+#: crates/ui-egui/src/backstage.rs
+msgid "Most messages dragged out at once"
+msgstr ""
 
 #. interface
 #: crates/ui-egui/src/backstage.rs
@@ -19532,9 +19542,8 @@ msgstr ""
 
 #. interface
 #: crates/ui-egui/src/drag_out.rs
-#, fuzzy
-msgid "Some messages couldn't be dragged out: any beyond the first 20, and those that couldn't be written."
-msgstr "Unele mesaje nu au putut fi trase afară: cele de după primele 20 și cele care nu au putut fi scrise."
+msgid "Some messages couldn't be dragged out: any beyond the first {most}, and those that couldn't be written."
+msgstr ""
 
 #. interface
 #: crates/ui-egui/src/data_removal.rs
@@ -34351,6 +34360,10 @@ msgstr "−Bin"
 #, fuzzy
 msgid "−Lines"
 msgstr "−Linii"
+
+#, fuzzy
+#~ msgid "Some messages couldn't be dragged out: any beyond the first 20, and those that couldn't be written."
+#~ msgstr "Unele mesaje nu au putut fi trase afară: cele de după primele 20 și cele care nu au putut fi scrise."
 
 #, fuzzy
 #~ msgid "Made by UCS Labs"

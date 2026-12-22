@@ -1,0 +1,1 @@
+| 2026-12-22 | File › Options › Dragging messages out sets the most messages one drag out of the window writes (`dragOutMax`, 20 by default, 1 to 1,000), and the files of one drag are numbered to names of their own (`Subject (2).eml`, two names differing only in letter case being one), standing directly in the drag's own folder |

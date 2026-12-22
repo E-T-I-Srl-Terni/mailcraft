@@ -6475,6 +6475,11 @@ msgstr "Osnutki"
 msgid "Drafts you haven't sent go to your Drafts on the server. Folders and messages that are only on this computer stay on this computer, in a folder called \"Kept from {account}\". Your folders in Favorites stay there."
 msgstr "Osnutki, ki jih niste poslali, gredo v Osnutke na strežniku. Mape in sporočila, ki so samo v tem računalniku, ostanejo v tem računalniku, v mapi „Ohranjeno iz {account}“. Vaše mape v Priljubljenih ostanejo tam."
 
+#. interface
+#: crates/ui-egui/src/backstage.rs
+msgid "Dragging messages out"
+msgstr ""
+
 #. ribbon
 #: crates/ui-egui/src/ribbon.rs
 #, fuzzy
@@ -11842,6 +11847,11 @@ msgstr "Več rezultatov na strežniku trenutno ni mogoče zahtevati"
 #, fuzzy
 msgid "More than one person matches \"{name}\". Choose one:"
 msgstr "Imenu „{name}“ ustreza več oseb. Izberite eno:"
+
+#. interface
+#: crates/ui-egui/src/backstage.rs
+msgid "Most messages dragged out at once"
+msgstr ""
 
 #. interface
 #: crates/ui-egui/src/backstage.rs
@@ -19569,9 +19579,8 @@ msgstr ""
 
 #. interface
 #: crates/ui-egui/src/drag_out.rs
-#, fuzzy
-msgid "Some messages couldn't be dragged out: any beyond the first 20, and those that couldn't be written."
-msgstr "Nekaterih sporočil ni bilo mogoče povleči ven: vseh po prvih 20 in tistih, ki jih ni bilo mogoče zapisati."
+msgid "Some messages couldn't be dragged out: any beyond the first {most}, and those that couldn't be written."
+msgstr ""
 
 #. interface
 #: crates/ui-egui/src/data_removal.rs
@@ -34574,6 +34583,10 @@ msgstr "−Bin"
 #, fuzzy
 msgid "−Lines"
 msgstr "−Vrstice"
+
+#, fuzzy
+#~ msgid "Some messages couldn't be dragged out: any beyond the first 20, and those that couldn't be written."
+#~ msgstr "Nekaterih sporočil ni bilo mogoče povleči ven: vseh po prvih 20 in tistih, ki jih ni bilo mogoče zapisati."
 
 #, fuzzy
 #~ msgid "Made by UCS Labs"

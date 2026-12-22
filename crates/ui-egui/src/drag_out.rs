@@ -8,6 +8,7 @@
 //! them wherever they are let go: the desktop, a folder in Explorer, a file manager. The folder is
 //! taken away when the drag ends, and what a run leaves behind goes with a later sweep once stale.
 
+use std::collections::HashSet;
 use std::path::PathBuf;
 
 use serde_json::json;
@@ -15,8 +16,10 @@ use serde_json::json;
 use crate::MailApp;
 use crate::mail_view::{AttachmentDrag, MessageDrag};
 
-/// The most messages one drag out writes: each is written whole before the drag starts.
-const MOST: usize = 20;
+/// How many numbered names one message's name may try when another message of the drag has it
+/// already: as many as the most messages one drag may write ([`mailcraft_engine::Prefs::DRAG_OUT_MAX_MAX`]),
+/// so every message of a drag can have a name of its own.
+const SAME_NAME_MOST: u32 = 1_000;
 
 /// How far past the window's edge the pointer goes before the drag leaves it, in points: a drag to a
 /// folder that grazes the edge stays a drag inside the window.
@@ -120,8 +123,9 @@ impl MailApp {
     /// Messages are written as `.eml` or `.msg`, as File › Options chooses, from what this computer
     /// keeps of them, as `file.exportMessage` does for one the server holds no bytes of: a message
     /// of an Exchange, Microsoft or JMAP account keeps no bytes it came as, and the drag can't wait
-    /// for its server's copy. A message that could not be written (more than [`MOST`], or one
-    /// `file.exportMessage` refuses) is left out, and the status bar says so.
+    /// for its server's copy. A message that could not be written (more than the most a drag
+    /// writes: File › Options `dragOutMax`, 20 unless changed; or one `file.exportMessage`
+    /// refuses) is left out, and the status bar says so.
     pub fn take_drag_out(&mut self, ctx: &egui::Context) -> Option<Outgoing> {
         let messages = egui::DragAndDrop::payload::<MessageDrag>(ctx).map(|drag| drag.0.clone());
         let attachment = egui::DragAndDrop::payload::<AttachmentDrag>(ctx).map(|drag| (drag.id, drag.index));
@@ -135,11 +139,12 @@ impl MailApp {
         if !ctx.input(outside) {
             return None;
         }
+        let most = self.session.prefs.drag_out_max();
         log::info!(
             "drag: the pointer left the window; handing over {}",
             match attachment {
                 Some((id, index)) => format!("attachment {index} of message {id}"),
-                None => format!("{} message(s)", messages.as_ref().map_or(0, |drag| drag.len().min(MOST))),
+                None => format!("{} message(s)", messages.as_ref().map_or(0, |drag| drag.len().min(most))),
             }
         );
         egui::DragAndDrop::clear_payload(ctx);
@@ -158,19 +163,23 @@ impl MailApp {
                 None => log::warn!("drag: the attachment of message {id} could not be written"),
             }
         } else if let Some(ids) = messages {
+            let mut taken = HashSet::new();
             for (n, id) in ids.iter().enumerate() {
-                if n >= MOST {
+                if n >= most {
                     left_out = true;
                     break;
                 }
-                match message_file(self, *id, n, &folder) {
+                match message_file(self, *id, &folder, &mut taken) {
                     Some(file) => files.push(file),
                     None => left_out = true,
                 }
             }
         }
         if left_out {
-            self.status(tl!("Some messages couldn't be dragged out: any beyond the first 20, and those that couldn't be written."));
+            self.status(crate::i18n::fmt(
+                tl!("Some messages couldn't be dragged out: any beyond the first {most}, and those that couldn't be written."),
+                &[("most", &most.to_string())],
+            ));
         }
         if files.is_empty() {
             let _ = std::fs::remove_dir_all(&folder);
@@ -180,26 +189,34 @@ impl MailApp {
     }
 }
 
-/// One message written into `folder/<n>`, as File › Options chooses (`.eml` or `.msg`), named from
-/// its subject. A folder for each, so that two messages with one subject keep both names.
-fn message_file(app: &mut MailApp, id: u64, n: usize, folder: &std::path::Path) -> Option<PathBuf> {
+/// One message written into `folder`, as File › Options chooses (`.eml` or `.msg`), named from
+/// its subject; a name another message of the drag has already taken is numbered (`Subject
+/// (2).eml`, as Save All Attachments numbers), so that no two files of a drag share a name.
+fn message_file(app: &mut MailApp, id: u64, folder: &std::path::Path, taken: &mut HashSet<String>) -> Option<PathBuf> {
     let subject = app.session.mailbox.message(id).map(|message| message.subject.clone())?;
     let name = mailcraft_engine::opening::drag_name(&subject, app.session.prefs.save_message_format);
-    let dir = folder.join(n.to_string());
-    std::fs::create_dir_all(&dir).ok()?;
-    let path = dir.join(name);
+    let name = free_name(&name, taken)?;
+    std::fs::create_dir_all(folder).ok()?;
+    let path = folder.join(&name);
     app.session.run("file.exportMessage", &json!({"id": id, "path": path.to_string_lossy()})).ok()?;
     Some(path)
 }
 
-/// Attachment `index` of message `id` written into `folder/<n>`, named as Save As names it (#126).
+/// The first of `name`, `name (2)`, `name (3)`… that no file of this drag has yet, recorded in
+/// `taken`; `None` when the drag asks for more files of one name than [`SAME_NAME_MOST`]. Two
+/// names that differ only in letter case are one, as a drag may land on a file system that
+/// doesn't tell them apart.
+fn free_name(name: &str, taken: &mut HashSet<String>) -> Option<String> {
+    (1..=SAME_NAME_MOST).map(|n| mailcraft_engine::cmd::mail::save_all::numbered(name, n)).find(|candidate| taken.insert(candidate.to_lowercase()))
+}
+
+/// Attachment `index` of message `id` written into `folder`, named as Save As names it (#126).
 /// Its bytes go through `mail.saveAttachment`, so a file the mailbox keeps on disk is read from
 /// there, and the file is marked as from the Internet as every save of a sender's bytes is.
 pub(crate) fn attachment_file(app: &mut MailApp, id: u64, index: usize, folder: &std::path::Path) -> Option<PathBuf> {
     let name = app.session.mailbox.message(id).and_then(|m| m.attachments.get(index)).map(|a| mailcraft_engine::opening::save_name(&a.name))?;
-    let dir = folder.join(index.to_string());
-    std::fs::create_dir_all(&dir).ok()?;
-    let path = dir.join(name);
+    std::fs::create_dir_all(folder).ok()?;
+    let path = folder.join(name);
     app.session.run("mail.saveAttachment", &json!({"id": id, "index": index, "path": path.to_string_lossy()})).ok()?;
     Some(path)
 }

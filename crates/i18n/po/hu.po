@@ -6448,6 +6448,11 @@ msgstr "Piszkozatok"
 msgid "Drafts you haven't sent go to your Drafts on the server. Folders and messages that are only on this computer stay on this computer, in a folder called \"Kept from {account}\". Your folders in Favorites stay there."
 msgstr "A Drafts nem küldött a Drafts a szerver. Mappa és üzenetek, amelyek csak ezen a számítógépen marad ezen a számítógépen, a mappában nevű \"Kept from {account}.\" A mappák a kedvencek marad ott."
 
+#. interface
+#: crates/ui-egui/src/backstage.rs
+msgid "Dragging messages out"
+msgstr ""
+
 #. ribbon
 #: crates/ui-egui/src/ribbon.rs
 #, fuzzy
@@ -11775,6 +11780,11 @@ msgstr "A szerver további eredményei nem kérhetők."
 #, fuzzy
 msgid "More than one person matches \"{name}\". Choose one:"
 msgstr "Több személy is egyezik ezzel: „{name}”. Válasszon egyet:"
+
+#. interface
+#: crates/ui-egui/src/backstage.rs
+msgid "Most messages dragged out at once"
+msgstr ""
 
 #. interface
 #: crates/ui-egui/src/backstage.rs
@@ -19471,9 +19481,8 @@ msgstr ""
 
 #. interface
 #: crates/ui-egui/src/drag_out.rs
-#, fuzzy
-msgid "Some messages couldn't be dragged out: any beyond the first 20, and those that couldn't be written."
-msgstr "Néhány üzenetet nem lehetett kihúzni: az első 20 utániakat, és azokat, amelyeket nem sikerült kiírni."
+msgid "Some messages couldn't be dragged out: any beyond the first {most}, and those that couldn't be written."
+msgstr ""
 
 #. interface
 #: crates/ui-egui/src/data_removal.rs
@@ -34102,6 +34111,10 @@ msgstr "−Bin"
 #, fuzzy
 msgid "−Lines"
 msgstr "−Sorok"
+
+#, fuzzy
+#~ msgid "Some messages couldn't be dragged out: any beyond the first 20, and those that couldn't be written."
+#~ msgstr "Néhány üzenetet nem lehetett kihúzni: az első 20 utániakat, és azokat, amelyeket nem sikerült kiírni."
 
 #, fuzzy
 #~ msgid "Made by UCS Labs"

@@ -6456,6 +6456,11 @@ msgstr "მონახაზები"
 msgid "Drafts you haven't sent go to your Drafts on the server. Folders and messages that are only on this computer stay on this computer, in a folder called \"Kept from {account}\". Your folders in Favorites stay there."
 msgstr "გაუგზავნელი მონახაზები სერვერზე თქვენს მონახაზებში გადადის. საქაღალდეები და წერილები, რომლებიც მხოლოდ ამ კომპიუტერზეა, ამ კომპიუტერზევე რჩება, საქაღალდეში „Kept from {account}“. რჩეულებში არსებული თქვენი საქაღალდეები იქვე რჩება."
 
+#. interface
+#: crates/ui-egui/src/backstage.rs
+msgid "Dragging messages out"
+msgstr ""
+
 #. ribbon
 #: crates/ui-egui/src/ribbon.rs
 #, fuzzy
@@ -11793,6 +11798,11 @@ msgstr "სერვერზე მეტი შედეგის მოთხ
 #, fuzzy
 msgid "More than one person matches \"{name}\". Choose one:"
 msgstr "სახელს „{name}“ ერთზე მეტი ადამიანი შეესაბამება. აირჩიეთ ერთი:"
+
+#. interface
+#: crates/ui-egui/src/backstage.rs
+msgid "Most messages dragged out at once"
+msgstr ""
 
 #. interface
 #: crates/ui-egui/src/backstage.rs
@@ -19503,9 +19513,8 @@ msgstr ""
 
 #. interface
 #: crates/ui-egui/src/drag_out.rs
-#, fuzzy
-msgid "Some messages couldn't be dragged out: any beyond the first 20, and those that couldn't be written."
-msgstr "ზოგიერთი შეტყობინების გარეთ გადატანა ვერ მოხერხდა: პირველი 20-ის შემდეგ ყველა და ისინი, რომელთა ჩაწერაც ვერ მოხერხდა."
+msgid "Some messages couldn't be dragged out: any beyond the first {most}, and those that couldn't be written."
+msgstr ""
 
 #. interface
 #: crates/ui-egui/src/data_removal.rs
@@ -34141,6 +34150,10 @@ msgstr "−Bin"
 #, fuzzy
 msgid "−Lines"
 msgstr "−სტრ."
+
+#, fuzzy
+#~ msgid "Some messages couldn't be dragged out: any beyond the first 20, and those that couldn't be written."
+#~ msgstr "ზოგიერთი შეტყობინების გარეთ გადატანა ვერ მოხერხდა: პირველი 20-ის შემდეგ ყველა და ისინი, რომელთა ჩაწერაც ვერ მოხერხდა."
 
 #, fuzzy
 #~ msgid "Made by UCS Labs"

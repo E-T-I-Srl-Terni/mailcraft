@@ -6447,6 +6447,11 @@ msgstr "草稿"
 msgid "Drafts you haven't sent go to your Drafts on the server. Folders and messages that are only on this computer stay on this computer, in a folder called \"Kept from {account}\". Your folders in Favorites stay there."
 msgstr "尚未发送的草稿会保存到服务器的“草稿”中。仅位于此计算机上的文件夹和邮件将保留在名为“Kept from {account}”的文件夹中。收藏夹中的文件夹会保留在原处。"
 
+#. interface
+#: crates/ui-egui/src/backstage.rs
+msgid "Dragging messages out"
+msgstr ""
+
 #. ribbon
 #: crates/ui-egui/src/ribbon.rs
 #, fuzzy
@@ -11767,6 +11772,11 @@ msgstr "目前无法在服务器上请求更多结果"
 #, fuzzy
 msgid "More than one person matches \"{name}\". Choose one:"
 msgstr "有多个人与“{name}”匹配。请选择一个："
+
+#. interface
+#: crates/ui-egui/src/backstage.rs
+msgid "Most messages dragged out at once"
+msgstr ""
 
 #. interface
 #: crates/ui-egui/src/backstage.rs
@@ -19461,9 +19471,8 @@ msgstr ""
 
 #. interface
 #: crates/ui-egui/src/drag_out.rs
-#, fuzzy
-msgid "Some messages couldn't be dragged out: any beyond the first 20, and those that couldn't be written."
-msgstr "部分邮件无法拖出：前 20 封之后的邮件，以及无法写入的邮件。"
+msgid "Some messages couldn't be dragged out: any beyond the first {most}, and those that couldn't be written."
+msgstr ""
 
 #. interface
 #: crates/ui-egui/src/data_removal.rs
@@ -33916,6 +33925,10 @@ msgstr "−二进制"
 #, fuzzy
 msgid "−Lines"
 msgstr "−行"
+
+#, fuzzy
+#~ msgid "Some messages couldn't be dragged out: any beyond the first 20, and those that couldn't be written."
+#~ msgstr "部分邮件无法拖出：前 20 封之后的邮件，以及无法写入的邮件。"
 
 #, fuzzy
 #~ msgid "Made by UCS Labs"

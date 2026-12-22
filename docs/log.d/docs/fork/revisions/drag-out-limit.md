@@ -1,0 +1,1 @@
+| 2026-12-22 | minor | The drag-out row names the setting for how many messages one drag writes (File › Options `dragOutMax`, 20 by default, up to 1,000) and that the files of one drag are named uniquely (`Subject (2).eml` and up) |

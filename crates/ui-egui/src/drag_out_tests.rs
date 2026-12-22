@@ -194,6 +194,55 @@ fn more_messages_than_the_most_are_left_out_and_the_status_bar_says_so() {
     out.remove().unwrap();
 }
 
+#[test]
+fn file_options_can_raise_how_many_messages_one_drag_writes() {
+    let _turn = ONE_AT_A_TIME.lock().unwrap_or_else(|e| e.into_inner());
+    let (mut a, ctx) = (app(), egui::Context::default());
+    let id = a.session.mailbox.messages.values().find(|m| !m.draft && !m.subject.trim().is_empty()).map(|m| m.id).expect("sample mail");
+    let reply = a.session.run("file.options", &serde_json::json!({"dragOutMax": 25})).expect("the limit is taken");
+    assert_eq!(reply["dragOutMax"], serde_json::json!(25));
+    let out = dragged_out(&mut a, &ctx, vec![id; 25]).expect("written");
+    assert_eq!(out.files.len(), 25, "all twenty-five are written");
+    assert!(a.status_msg.is_none(), "nothing was left out: {:?}", a.status_msg);
+    out.remove().unwrap();
+    // Past the raised limit the status bar names it, not the old 20.
+    let out = dragged_out(&mut a, &ctx, vec![id; 30]).expect("written");
+    assert_eq!(out.files.len(), 25, "the raised limit is the most");
+    assert!(a.status_msg.as_ref().is_some_and(|(said, _)| said.contains("first 25")), "the raised limit is said: {:?}", a.status_msg);
+    out.remove().unwrap();
+    // And the default is back when asked for.
+    let reply = a.session.run("file.options", &serde_json::json!({"dragOutMax": 20})).expect("the limit is taken");
+    assert_eq!(reply["dragOutMax"], serde_json::json!(20));
+}
+
+#[test]
+fn the_files_of_one_drag_have_names_of_their_own() {
+    let _turn = ONE_AT_A_TIME.lock().unwrap_or_else(|e| e.into_inner());
+    let (mut a, ctx) = (app(), egui::Context::default());
+    let ids: Vec<mailcraft_model::Id> =
+        a.session.mailbox.messages.values().filter(|m| !m.draft && !m.subject.trim().is_empty()).map(|m| m.id).take(3).collect();
+    assert_eq!(ids.len(), 3, "the sample mailbox has three messages");
+    // Three subjects that give one name but for the numbering (two differ only in letter case).
+    for (id, subject) in ids.iter().zip(["Report", "REPORT", "report"]) {
+        let m = std::sync::Arc::make_mut(a.session.mailbox.messages.get_mut(id).expect("message"));
+        m.subject = subject.into();
+    }
+    let out = dragged_out(&mut a, &ctx, ids).expect("written");
+    assert_eq!(out.files.len(), 3);
+    let mut names: Vec<String> = Vec::new();
+    for file in &out.files {
+        assert_eq!(file.parent(), Some(out.folder.as_path()), "every file stands in the drag's own folder");
+        assert!(std::fs::metadata(file).is_ok_and(|m| m.len() > 0), "the file is there: {}", file.display());
+        let name = file.file_name().and_then(|n| n.to_str()).expect("a name").to_string();
+        assert!(name.ends_with(".eml"), "named as File › Options chooses: {name}");
+        assert!(!names.iter().any(|seen| seen.eq_ignore_ascii_case(&name)), "two files share a name: {name} among {names:?}");
+        names.push(name);
+    }
+    names.sort();
+    assert_eq!(names, ["REPORT (2).eml", "Report.eml", "report (3).eml"]);
+    out.remove().unwrap();
+}
+
 /// The sample message dragged out, made one of an Exchange account that keeps no bytes it came as:
 /// the kind Save Message As asks the server's copy of.
 fn exchange_message(a: &mut MailApp) -> mailcraft_model::Id {

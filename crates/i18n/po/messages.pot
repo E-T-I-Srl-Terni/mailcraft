@@ -5409,6 +5409,11 @@ msgstr ""
 msgid "Drafts you haven't sent go to your Drafts on the server. Folders and messages that are only on this computer stay on this computer, in a folder called \"Kept from {account}\". Your folders in Favorites stay there."
 msgstr ""
 
+#. interface
+#: crates/ui-egui/src/backstage.rs
+msgid "Dragging messages out"
+msgstr ""
+
 #. ribbon
 #: crates/ui-egui/src/ribbon.rs
 msgid "Drop Cap"
@@ -9859,6 +9864,11 @@ msgstr ""
 #. interface
 #: crates/ui-egui/src/check_names.rs
 msgid "More than one person matches \"{name}\". Choose one:"
+msgstr ""
+
+#. interface
+#: crates/ui-egui/src/backstage.rs
+msgid "Most messages dragged out at once"
 msgstr ""
 
 #. interface
@@ -16262,7 +16272,7 @@ msgstr ""
 
 #. interface
 #: crates/ui-egui/src/drag_out.rs
-msgid "Some messages couldn't be dragged out: any beyond the first 20, and those that couldn't be written."
+msgid "Some messages couldn't be dragged out: any beyond the first {most}, and those that couldn't be written."
 msgstr ""
 
 #. interface

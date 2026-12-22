@@ -1545,6 +1545,16 @@ fn options(app: &mut MailApp, ui: &mut Ui, t: &Tokens) {
             });
         });
     }
+    section(ui, tl!("Dragging messages out"), t);
+    let mut drag_out_max = prefs.drag_out_max;
+    row(ui, tl!("Most messages dragged out at once"), |ui| {
+        let edit = egui::DragValue::new(&mut drag_out_max)
+            .range(mailcraft_engine::Prefs::DRAG_OUT_MAX_MIN..=mailcraft_engine::Prefs::DRAG_OUT_MAX_MAX)
+            .speed(1.0);
+        if crate::text_menu::field(ui.add(edit)).changed() {
+            set(app, json!({"dragOutMax": drag_out_max}));
+        }
+    });
 }
 
 /// The time zone the calendar is shown in, and a second one for its time bar, each with a label

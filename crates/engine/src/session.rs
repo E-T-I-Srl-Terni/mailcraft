@@ -1273,6 +1273,10 @@ pub struct Prefs {
     /// What File › Save As writes by default, an `.eml` or an Outlook `.msg` (`file.options`).
     #[serde(default)]
     pub save_message_format: SaveMessageFormat,
+    /// The most messages one drag out of the window writes (`file.options` `dragOutMax`); 20
+    /// unless changed. Each would be written whole before the drag starts, so more is slower to
+    /// begin. Read through [`Prefs::drag_out_max`], which keeps it in range.
+    pub drag_out_max: u64,
     /// A change made here whose server's copy changed too (a calendar or contacts server told
     /// the change was made on a version it no longer has): ask the owner which copy to keep (the
     /// default, `ask`), or keep both (`keepBoth`: the server's, and what was changed here as a
@@ -1352,6 +1356,7 @@ impl Default for Prefs {
             import_tree_max_mb: Prefs::IMPORT_TREE_MB_DEFAULT,
             import_tree_max_messages: Prefs::IMPORT_TREE_MESSAGES_DEFAULT,
             save_message_format: SaveMessageFormat::Eml,
+            drag_out_max: Prefs::DRAG_OUT_MAX_DEFAULT,
             dav_conflicts: DavConflicts::Ask,
         }
     }
@@ -1538,6 +1543,13 @@ impl Prefs {
     pub const IMPORT_TREE_MESSAGES_MIN: u64 = 1;
     pub const IMPORT_TREE_MESSAGES_MAX: u64 = 10_000_000;
 
+    /// Most messages one drag out of the window writes: 20 unless changed, and the range a
+    /// settings file is kept in. Every message is written whole before the drag starts, so the
+    /// most bounds the wait the window can be held in.
+    pub const DRAG_OUT_MAX_DEFAULT: u64 = 20;
+    pub const DRAG_OUT_MAX_MIN: u64 = 1;
+    pub const DRAG_OUT_MAX_MAX: u64 = 1_000;
+
     /// The most bytes one imported file may have, in range (a settings file may say anything).
     pub fn import_file_bytes(&self) -> u64 {
         self.import_max_file_mb.clamp(Self::IMPORT_FILE_MB_MIN, Self::IMPORT_FILE_MB_MAX).saturating_mul(1 << 20)
@@ -1558,6 +1570,12 @@ impl Prefs {
     /// The most messages one folder import takes, in range.
     pub fn import_tree_messages(&self) -> usize {
         usize::try_from(self.import_tree_max_messages.clamp(Self::IMPORT_TREE_MESSAGES_MIN, Self::IMPORT_TREE_MESSAGES_MAX)).unwrap_or(usize::MAX)
+    }
+
+    /// The most messages one drag out of the window writes, in range (a settings file may say
+    /// anything).
+    pub fn drag_out_max(&self) -> usize {
+        usize::try_from(self.drag_out_max.clamp(Self::DRAG_OUT_MAX_MIN, Self::DRAG_OUT_MAX_MAX)).unwrap_or(usize::MAX)
     }
 
     /// The zoom of the message being read, in percent, in range (a settings file may say anything).

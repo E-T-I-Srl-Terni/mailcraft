@@ -6275,6 +6275,11 @@ msgstr "Concepten"
 msgid "Drafts you haven't sent go to your Drafts on the server. Folders and messages that are only on this computer stay on this computer, in a folder called \"Kept from {account}\". Your folders in Favorites stay there."
 msgstr "Concepten die u nog niet hebt verzonden, gaan naar uw Concepten op de server. Mappen en berichten die alleen op deze computer staan, blijven op deze computer, in een map met de naam „Bewaard van {account}”. Uw mappen in Favorieten blijven daar."
 
+#. interface
+#: crates/ui-egui/src/backstage.rs
+msgid "Dragging messages out"
+msgstr ""
+
 #. ribbon
 #: crates/ui-egui/src/ribbon.rs
 msgid "Drop Cap"
@@ -11443,6 +11448,11 @@ msgstr "Meer resultaten op de server kunnen nu niet worden opgevraagd"
 #, fuzzy
 msgid "More than one person matches \"{name}\". Choose one:"
 msgstr "Meer dan één persoon komt overeen met „{name}”. Kies er een:"
+
+#. interface
+#: crates/ui-egui/src/backstage.rs
+msgid "Most messages dragged out at once"
+msgstr ""
 
 #. interface
 #: crates/ui-egui/src/backstage.rs
@@ -18938,9 +18948,8 @@ msgstr ""
 
 #. interface
 #: crates/ui-egui/src/drag_out.rs
-#, fuzzy
-msgid "Some messages couldn't be dragged out: any beyond the first 20, and those that couldn't be written."
-msgstr "Sommige berichten konden niet naar buiten worden gesleept: alle na de eerste 20, en die niet konden worden weggeschreven."
+msgid "Some messages couldn't be dragged out: any beyond the first {most}, and those that couldn't be written."
+msgstr ""
 
 #. interface
 #: crates/ui-egui/src/data_removal.rs
@@ -33476,6 +33485,10 @@ msgstr "−Bin"
 #, fuzzy
 msgid "−Lines"
 msgstr "−Regels"
+
+#, fuzzy
+#~ msgid "Some messages couldn't be dragged out: any beyond the first 20, and those that couldn't be written."
+#~ msgstr "Sommige berichten konden niet naar buiten worden gesleept: alle na de eerste 20, en die niet konden worden weggeschreven."
 
 #, fuzzy
 #~ msgid "Made by UCS Labs"

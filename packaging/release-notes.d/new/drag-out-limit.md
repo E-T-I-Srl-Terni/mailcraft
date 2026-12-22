@@ -1,0 +1,1 @@
+- Dragging messages out of the window writes more than 20 when File › Options › Dragging messages out says so (up to 1,000), and the files of one drag always have names of their own (`Subject (2).eml` when the name is taken), so none collides with another.

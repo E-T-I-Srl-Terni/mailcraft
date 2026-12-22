@@ -6466,6 +6466,11 @@ msgstr "Wersje robocze"
 msgid "Drafts you haven't sent go to your Drafts on the server. Folders and messages that are only on this computer stay on this computer, in a folder called \"Kept from {account}\". Your folders in Favorites stay there."
 msgstr "Niewysłane wersje robocze trafiają do Wersji roboczych na serwerze. Foldery i wiadomości, które są tylko na tym komputerze, pozostają na tym komputerze, w folderze o nazwie „Zachowane z {account}”. Twoje foldery w Ulubionych pozostają tam, gdzie są."
 
+#. interface
+#: crates/ui-egui/src/backstage.rs
+msgid "Dragging messages out"
+msgstr ""
+
 #. ribbon
 #: crates/ui-egui/src/ribbon.rs
 #, fuzzy
@@ -11818,6 +11823,11 @@ msgstr "Na razie nie można poprosić o więcej wyników z serwera"
 #, fuzzy
 msgid "More than one person matches \"{name}\". Choose one:"
 msgstr "Do „{name}” pasuje więcej niż jedna osoba. Wybierz jedną:"
+
+#. interface
+#: crates/ui-egui/src/backstage.rs
+msgid "Most messages dragged out at once"
+msgstr ""
 
 #. interface
 #: crates/ui-egui/src/backstage.rs
@@ -19536,9 +19546,8 @@ msgstr ""
 
 #. interface
 #: crates/ui-egui/src/drag_out.rs
-#, fuzzy
-msgid "Some messages couldn't be dragged out: any beyond the first 20, and those that couldn't be written."
-msgstr "Niektórych wiadomości nie udało się przeciągnąć na zewnątrz: wszystkich poza pierwszymi 20 oraz tych, których nie udało się zapisać."
+msgid "Some messages couldn't be dragged out: any beyond the first {most}, and those that couldn't be written."
+msgstr ""
 
 #. interface
 #: crates/ui-egui/src/data_removal.rs
@@ -34359,6 +34368,10 @@ msgstr "−Bin"
 #, fuzzy
 msgid "−Lines"
 msgstr "−Wiersze"
+
+#, fuzzy
+#~ msgid "Some messages couldn't be dragged out: any beyond the first 20, and those that couldn't be written."
+#~ msgstr "Niektórych wiadomości nie udało się przeciągnąć na zewnątrz: wszystkich poza pierwszymi 20 oraz tych, których nie udało się zapisać."
 
 #, fuzzy
 #~ msgid "Made by UCS Labs"

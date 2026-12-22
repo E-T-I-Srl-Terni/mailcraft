@@ -89,7 +89,7 @@ and is kept to look at, and a download that gave up on a message says why and as
 | Ours | Where |
 |---|---|
 | **Outlook `.msg` files**: Save Message As writes one, and one dropped on the window, double-clicked or imported is read | `crates/mime-model/src/msg.rs` and its tests, `crates/engine/src/cmd/file.rs` (`saveMessageFormat`) |
-| **Dragging a message or a file out of the window** to a folder on Linux, with an icon the compositor draws beside the pointer — this tree's own XDND (X11) and Wayland drag, no third-party drag crate needed — plus the fork's `.msg`/`.eml` payload names, its attachment drag, its own "the pointer is gone" test and the scratch folder taken away once the drag ends | `apps/drag-out/` (`lib.rs`, `x11.rs`, `wayland.rs`), `crates/ui-egui/src/drag_out.rs`. On Windows the drag is upstream's (#2306, below) |
+| **Dragging a message or a file out of the window** to a folder on Linux, with an icon the compositor draws beside the pointer — this tree's own XDND (X11) and Wayland drag, no third-party drag crate needed — plus the fork's `.msg`/`.eml` payload names, its setting for how many messages one drag writes (File › Options `dragOutMax`, 20 by default, up to 1,000) with the files of one drag numbered so no two share a name (`Subject (2).eml`), its attachment drag, its own "the pointer is gone" test and the scratch folder taken away once the drag ends | `apps/drag-out/` (`lib.rs`, `x11.rs`, `wayland.rs`), `crates/ui-egui/src/drag_out.rs`. On Windows the drag is upstream's (#2306, below) |
 | A **sent copy** by the address it was sent from, in a chosen folder, read or unread by choice, or kept at all (`file.options` `sentCopy`, `sentFolders`, `sentUnread`) | `crates/engine/src/cmd/sent_folder_tests.rs`, `crates/engine/src/session.rs` (`Prefs::sent_folder`), `crates/model/src/sync/drafts.rs` (`SendUp::sent_folder`) |
 | A **spreadsheet grid** copied from Excel kept as a table, and `insert.table` making one | `crates/model/src/rich.rs` (`PastedTable`), `crates/engine/src/cmd/format.rs` (`insert.table`), `crates/ui-egui/src/writing_tools_tests.rs`, `crates/ui-egui/src/compose/spreadsheet_tests.rs` |
 | A **table cell** selected, typed in, given its sides, and carrying a picture above its text | `crates/model/src/rich/table_text_tests.rs`, `crates/mime-model/src/rich/table_tests.rs`, `crates/ui-egui/src/compose/table.rs` |
@@ -155,6 +155,7 @@ grep -q 'file.print' crates/engine/src/cmd/file.rs
 grep -q 'Item::small("print", "Print"' crates/ui-egui/src/ribbon.rs
 grep -q 'sentCopy' crates/engine/src/cmd/file.rs
 grep -q 'saveMessageFormat' crates/engine/src/cmd/file.rs
+grep -q 'dragOutMax' crates/engine/src/cmd/file.rs
 grep -q 'insert.table' crates/engine/src/cmd/format.rs
 grep -q 'PastedTable' crates/model/src/rich.rs
 grep -n 'pub mod msg' crates/mime-model/src/lib.rs

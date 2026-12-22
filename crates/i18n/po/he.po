@@ -6456,6 +6456,11 @@ msgstr "טיוטות"
 msgid "Drafts you haven't sent go to your Drafts on the server. Folders and messages that are only on this computer stay on this computer, in a folder called \"Kept from {account}\". Your folders in Favorites stay there."
 msgstr "טיוטות שלא נשלחו עוברות אל 'טיוטות' בשרת. תיקיות והודעות שנמצאות במחשב זה בלבד נשארות במחשב זה, בתיקייה בשם \"נשמר מ־{account}\". התיקיות ב'מועדפים' נשארות שם."
 
+#. interface
+#: crates/ui-egui/src/backstage.rs
+msgid "Dragging messages out"
+msgstr ""
+
 #. ribbon
 #: crates/ui-egui/src/ribbon.rs
 #, fuzzy
@@ -11793,6 +11798,11 @@ msgstr "לא ניתן לבקש כעת תוצאות נוספות מהשרת"
 #, fuzzy
 msgid "More than one person matches \"{name}\". Choose one:"
 msgstr "יותר מאדם אחד תואם ל־\"{name}\". יש לבחור אחד:"
+
+#. interface
+#: crates/ui-egui/src/backstage.rs
+msgid "Most messages dragged out at once"
+msgstr ""
 
 #. interface
 #: crates/ui-egui/src/backstage.rs
@@ -19504,9 +19514,8 @@ msgstr ""
 
 #. interface
 #: crates/ui-egui/src/drag_out.rs
-#, fuzzy
-msgid "Some messages couldn't be dragged out: any beyond the first 20, and those that couldn't be written."
-msgstr "לא ניתן היה לגרור החוצה חלק מההודעות: כל מה שמעבר ל-20 הראשונות, ואלו שלא ניתן היה לכתוב."
+msgid "Some messages couldn't be dragged out: any beyond the first {most}, and those that couldn't be written."
+msgstr ""
 
 #. interface
 #: crates/ui-egui/src/data_removal.rs
@@ -34143,6 +34152,10 @@ msgstr "−בינארי"
 #, fuzzy
 msgid "−Lines"
 msgstr "−שורות"
+
+#, fuzzy
+#~ msgid "Some messages couldn't be dragged out: any beyond the first 20, and those that couldn't be written."
+#~ msgstr "לא ניתן היה לגרור החוצה חלק מההודעות: כל מה שמעבר ל-20 הראשונות, ואלו שלא ניתן היה לכתוב."
 
 #, fuzzy
 #~ msgid "Made by UCS Labs"

@@ -6463,6 +6463,11 @@ msgstr "Koncepty"
 msgid "Drafts you haven't sent go to your Drafts on the server. Folders and messages that are only on this computer stay on this computer, in a folder called \"Kept from {account}\". Your folders in Favorites stay there."
 msgstr "Koncepty, které jste neodeslali, se přesunou do Konceptů na serveru. Složky a zprávy, které jsou jen v tomto počítači, v něm zůstanou, ve složce s názvem „Ponecháno z {account}“. Vaše složky v Oblíbených tam zůstanou."
 
+#. interface
+#: crates/ui-egui/src/backstage.rs
+msgid "Dragging messages out"
+msgstr ""
+
 #. ribbon
 #: crates/ui-egui/src/ribbon.rs
 #, fuzzy
@@ -11815,6 +11820,11 @@ msgstr "O další výsledky na serveru teď nelze požádat"
 #, fuzzy
 msgid "More than one person matches \"{name}\". Choose one:"
 msgstr "Názvu „{name}“ odpovídá více osob. Vyberte jednu:"
+
+#. interface
+#: crates/ui-egui/src/backstage.rs
+msgid "Most messages dragged out at once"
+msgstr ""
 
 #. interface
 #: crates/ui-egui/src/backstage.rs
@@ -19533,9 +19543,8 @@ msgstr ""
 
 #. interface
 #: crates/ui-egui/src/drag_out.rs
-#, fuzzy
-msgid "Some messages couldn't be dragged out: any beyond the first 20, and those that couldn't be written."
-msgstr "Některé zprávy nebylo možné přetáhnout ven: všechny za prvními 20 a ty, které nešlo zapsat."
+msgid "Some messages couldn't be dragged out: any beyond the first {most}, and those that couldn't be written."
+msgstr ""
 
 #. interface
 #: crates/ui-egui/src/data_removal.rs
@@ -34356,6 +34365,10 @@ msgstr "−Binární"
 #, fuzzy
 msgid "−Lines"
 msgstr "−Řádky"
+
+#, fuzzy
+#~ msgid "Some messages couldn't be dragged out: any beyond the first 20, and those that couldn't be written."
+#~ msgstr "Některé zprávy nebylo možné přetáhnout ven: všechny za prvními 20 a ty, které nešlo zapsat."
 
 #, fuzzy
 #~ msgid "Made by UCS Labs"
